@@ -21,7 +21,7 @@ pages = {
     "": [
         st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
         st.Page("views/workshops.py", title="Workshops", icon=":material/event:", url_path="workshops"),
-        st.Page("views/about.py", title="About Naveen Sir", icon=":material/person:", url_path="about"),
+        st.Page("views/about.py", title="About Mr. Naveen", icon=":material/person:", url_path="about"),
     ],
     "Explore": [
         st.Page("views/resources.py", title="Resources & Blog", icon=":material/menu_book:", url_path="resources"),
