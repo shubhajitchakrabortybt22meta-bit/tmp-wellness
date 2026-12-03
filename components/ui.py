@@ -16,12 +16,17 @@ ASSETS = ROOT / "assets"
 
 def render_html(markup: str) -> None:
     """
-    Remove all indentation and line breaks before sending HTML to Streamlit.
-    This prevents Streamlit from displaying HTML as a code block.
+    Collapse HTML onto one line before sending it to Streamlit.
+
+    Indented or blank lines would make Streamlit's Markdown parser show the
+    HTML as a code block. Lines are joined with a single space, not an empty
+    string, so a tag split across lines (``<img`` + ``src=...``) and words on
+    separate lines stay separated.
     """
-    compact_html = "".join(
+    compact_html = " ".join(
         line.strip()
         for line in markup.splitlines()
+        if line.strip()
     )
 
     st.markdown(
@@ -318,13 +323,35 @@ def whatsapp_url(
     )
 
 
+def mailto_url(
+    subject: str,
+    body: str,
+) -> str:
+
+    return (
+        f"mailto:{CONTACT_EMAIL}"
+        f"?subject={quote(subject)}"
+        f"&body={quote(body)}"
+    )
+
+
+def is_placeholder_url(
+    url: str,
+) -> bool:
+    """True while a link in config.py is empty or still a 'replace-...' placeholder."""
+
+    return not url or "replace-" in url
+
+
 def safe_link_button(
     label: str,
     url: str,
     *,
     primary: bool = True,
+    stretch: bool = True,
     key: str | None = None,
 ) -> None:
+    """Show a link button, or a disabled 'opening soon' button until the link is set."""
 
     button_type = (
         "primary"
@@ -332,12 +359,18 @@ def safe_link_button(
         else "secondary"
     )
 
-    if "replace-" in url:
+    width = (
+        "stretch"
+        if stretch
+        else "content"
+    )
+
+    if is_placeholder_url(url):
 
         st.button(
-            f"{label} · configure link",
+            f"{label} · opening soon",
             type=button_type,
-            use_container_width=True,
+            width=width,
             key=key,
             disabled=True,
         )
@@ -348,7 +381,8 @@ def safe_link_button(
             label,
             url,
             type=button_type,
-            use_container_width=True,
+            width=width,
+            key=key,
         )
 
 
@@ -356,14 +390,22 @@ def safe_whatsapp_button(
     label: str,
     message: str,
     *,
+    primary: bool = False,
     key: str | None = None,
 ) -> None:
+
+    button_type = (
+        "primary"
+        if primary
+        else "secondary"
+    )
 
     if WHATSAPP_NUMBER == "910000000000":
 
         st.button(
-            f"{label} · configure number",
-            use_container_width=True,
+            f"{label} · coming soon",
+            type=button_type,
+            width="stretch",
             key=key,
             disabled=True,
         )
@@ -373,7 +415,9 @@ def safe_whatsapp_button(
         st.link_button(
             label,
             whatsapp_url(message),
-            use_container_width=True,
+            type=button_type,
+            width="stretch",
+            key=key,
         )
 
 

@@ -23,7 +23,7 @@ with right:
     st.markdown(
         """
         <div class="credential-list">
-          <div class="credential"><div class="credential-dot">✓</div><div><b>Member — American Psychological Association (APA)</b><span>Professional membership stated in the supplied profile.</span></div></div>
+          <div class="credential"><div class="credential-dot">✓</div><div><b>Member — American Psychological Association (APA)</b></div></div>
           <div class="credential"><div class="credential-dot">✓</div><div><b>CBT Expert and Practitioner</b><span>Uses structured, skills-oriented psychological perspectives.</span></div></div>
           <div class="credential"><div class="credential-dot">✓</div><div><b>Psychologist at Punjab Engineering College</b><span>Experienced in student wellbeing and institutional support.</span></div></div>
           <div class="credential"><div class="credential-dot">✓</div><div><b>Capacity-Building Workshop Facilitator</b><span>Programmes for educational institutions and organisations.</span></div></div>
@@ -44,5 +44,3 @@ items = [
 for col, (num, title, copy) in zip(cols, items):
     with col:
         st.markdown(f'<div class="feature-card"><div class="feature-icon">{num}</div><div class="feature-title">{title}</div><div class="feature-copy">{copy}</div></div>', unsafe_allow_html=True)
-
-st.warning("Publishing note: verify the exact professional designation, institutional role, memberships and permission to display the supplied profile image before the website goes live.")

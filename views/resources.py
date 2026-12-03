@@ -1,6 +1,6 @@
 import streamlit as st
 
-from components.ui import render_article_card, section_heading
+from components.ui import mailto_url, render_article_card, safe_whatsapp_button, section_heading
 from content import BLOG_POSTS
 
 st.markdown('<div class="eyebrow">FREE LEARNING</div>', unsafe_allow_html=True)
@@ -28,9 +28,21 @@ with st.form("resource_signup"):
     name = st.text_input("Name")
     email = st.text_input("Email")
     consent = st.checkbox("I agree to receive this resource and occasional workshop updates.")
-    submitted = st.form_submit_button("Join the resource list", type="primary", use_container_width=True)
-    if submitted:
-        if not name.strip() or "@" not in email or not consent:
-            st.error("Please enter your name, a valid email and confirm consent.")
-        else:
-            st.success("Prototype submission received. Connect this form to Tally, Google Sheets or your email platform before launch.")
+    submitted = st.form_submit_button("Join the resource list", type="primary", width="stretch")
+if submitted:
+    if not name.strip() or "@" not in email or not consent:
+        st.error("Please enter your name, a valid email and confirm consent.")
+    else:
+        # The site has no backend, so the visitor sends the request
+        # themselves through WhatsApp or their email app.
+        request = (
+            "Hello TMP Wellness, please send me the 7-Day Mental Reset Checklist when it launches.\n\n"
+            f"Name: {name.strip()}\n"
+            f"Email: {email.strip()}"
+        )
+        st.success("Almost done: send your request on WhatsApp or by email. Your details are already filled in.")
+        wa_col, mail_col = st.columns(2)
+        with wa_col:
+            safe_whatsapp_button("Send on WhatsApp", request, primary=True, key="resource-send-wa")
+        with mail_col:
+            st.link_button("Send by email", mailto_url("Checklist request", request), width="stretch", key="resource-send-mail")

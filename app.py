@@ -2,6 +2,7 @@ import streamlit as st
 
 from components.styles import inject_global_css
 from components.ui import render_brand_bar, render_footer
+from config import CONTACT_EMAIL
 
 st.set_page_config(
     page_title="TMP Wellness",
@@ -9,7 +10,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
     menu_items={
-        "Get help": "mailto:hello@tmpwellness.in",
+        "Get help": f"mailto:{CONTACT_EMAIL}",
         "About": "TMP Wellness offers educational live workshops in psychology-informed and holistic wellbeing.",
     },
 )

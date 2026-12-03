@@ -36,4 +36,3 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.warning("This is a practical starter draft, not legal advice. Have the final policy reviewed for the actual business entity, tools used and applicable Indian data-protection requirements.")

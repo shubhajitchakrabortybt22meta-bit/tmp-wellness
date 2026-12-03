@@ -11,6 +11,7 @@ INSTAGRAM_URL = "https://www.instagram.com/"
 LINKEDIN_URL = "https://www.linkedin.com/"
 
 # Add real Razorpay Payment Page links here.
+# While a link still contains "replace-", its Reserve button shows "opening soon" and is disabled.
 MENTAL_DETOX_PAYMENT_URL = "https://rzp.io/l/replace-mental-detox-link"
 SEXUAL_WELLNESS_PAYMENT_URL = "https://rzp.io/l/replace-sexual-wellness-link"
 
@@ -18,5 +19,6 @@ SEXUAL_WELLNESS_PAYMENT_URL = "https://rzp.io/l/replace-sexual-wellness-link"
 MENTAL_DETOX_SCHEDULE = "Next live cohort · Date to be announced"
 SEXUAL_WELLNESS_SCHEDULE = "Next live cohort · Date to be announced"
 
-# Form collection URL can be a Tally / Google Form / CRM endpoint later.
-PRIVATE_QUESTION_FORM_URL = "https://forms.google.com/"
+# Private-question form (Tally / Google Form). Paste the real form link here.
+# While it still contains "replace-", the button shows "opening soon" and is disabled.
+PRIVATE_QUESTION_FORM_URL = "https://forms.gle/replace-private-question-form"

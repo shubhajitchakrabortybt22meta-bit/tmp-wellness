@@ -59,9 +59,10 @@ def inject_global_css() -> None:
             letter-spacing: -0.025em;
         }
 
+        /* !important: Streamlit's own heading font rule is more specific. */
         h1,
         h2 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', serif !important;
         }
 
         p {
@@ -336,6 +337,7 @@ def inject_global_css() -> None:
         /* Buttons */
 
         div.stButton > button,
+        div.stFormSubmitButton > button,
         div.stLinkButton > a {
             min-height: 46px;
 
@@ -348,17 +350,36 @@ def inject_global_css() -> None:
         }
 
         div.stButton > button[kind="primary"],
+        div.stFormSubmitButton > button[kind="primaryFormSubmit"],
         div.stLinkButton > a[kind="primary"] {
             background: var(--ink) !important;
             color: #ffffff !important;
         }
 
+        /* Button labels render as <p>; without this the global p colour
+           turns them dark-on-dark. */
+        div.stButton > button p,
+        div.stFormSubmitButton > button p,
+        div.stLinkButton > a p {
+            color: inherit !important;
+        }
+
         div.stButton > button:hover,
+        div.stFormSubmitButton > button:hover,
         div.stLinkButton > a:hover {
             transform: translateY(-1px);
 
             box-shadow:
                 0 10px 24px rgba(23, 59, 55, 0.15);
+        }
+
+        div.stButton > button:disabled,
+        div.stButton > button:disabled:hover {
+            opacity: 0.55;
+            cursor: not-allowed;
+
+            transform: none;
+            box-shadow: none;
         }
 
         /* Sections */
