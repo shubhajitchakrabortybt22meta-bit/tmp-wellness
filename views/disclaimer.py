@@ -31,4 +31,3 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.error("Do not use marketing phrases such as ‘cure anxiety’, ‘treat depression’, ‘fix erectile dysfunction’ or ‘guaranteed healing’ unless a legally authorised clinical service and evidence support the exact claim.")

@@ -11,7 +11,7 @@ st.markdown('<p class="hero-copy">Every programme is structured as a two-day liv
 selected = st.session_state.pop("selected_workshop", None)
 labels = [w["short_title"] for w in WORKSHOPS]
 default_index = next((i for i, w in enumerate(WORKSHOPS) if w["slug"] == selected), 0)
-tabs = st.tabs(labels)
+tabs = st.tabs(labels, default=labels[default_index])
 
 for tab, workshop in zip(tabs, WORKSHOPS):
     with tab:
@@ -61,5 +61,4 @@ for column, (num, title, copy) in zip(columns, steps):
 
 section_heading("PRIVACY OPTION", "Sensitive question? Submit it before the workshop.")
 st.write("Use a private form and avoid unnecessary identifying information. The facilitator may group similar questions while answering.")
-st.link_button("Open private question form", PRIVATE_QUESTION_FORM_URL, use_container_width=False)
-st.info("Before launch, replace the placeholder form with a controlled Tally or Google Form and clearly state how responses will be stored and deleted.")
+safe_link_button("Open private question form", PRIVATE_QUESTION_FORM_URL, primary=False, stretch=False, key="private-question-form")

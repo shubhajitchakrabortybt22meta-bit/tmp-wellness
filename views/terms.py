@@ -36,4 +36,3 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.warning("Decide the final refund window, gateway-fee treatment and workshop-transfer rules with Naveen Sir before publishing this page.")

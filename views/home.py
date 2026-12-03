@@ -69,7 +69,7 @@ with left:
         if st.button(
             "Explore workshops",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         ):
             st.switch_page(
                 "views/workshops.py"
@@ -78,7 +78,7 @@ with left:
     with button_right:
         if st.button(
             "Meet Mr. Naveen Kumar",
-            use_container_width=True,
+            width="stretch",
         ):
             st.switch_page(
                 "views/about.py"
@@ -142,7 +142,7 @@ for column, workshop in zip(
                 f"home-"
                 f"{workshop['slug']}"
             ),
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state[
                 "selected_workshop"
@@ -244,7 +244,7 @@ profile_image, profile_text = st.columns(
 with profile_image:
     st.image(
         "assets/naveen_portrait.jpg",
-        use_container_width=True,
+        width="stretch",
     )
 
 
@@ -278,7 +278,7 @@ with profile_text:
 
     if st.button(
         "Read full professional profile",
-        use_container_width=True,
+        width="stretch",
     ):
         st.switch_page(
             "views/about.py"
